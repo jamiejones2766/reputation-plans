@@ -208,7 +208,7 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
-<div class="draft" id="draft"><div class="in">These plans aren’t on sale yet. You can try the questions, but you can’t buy.</div></div>
+<div class="draft" id="draft"><div class="in">These plans aren’t on sale yet. Answer the questions and I’ll tell you when yours opens.</div></div>
 
 <header class="hero night"><div class="in">
   <div class="words">
@@ -389,6 +389,9 @@ const monday=d=>add(d,-((d.getDay()+6)%7));
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const parse=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 
+/* While buying is off, the button writes an email to JJ instead */
+const tell=(p,race,from)=>'mailto:jamie@reputationcoaching.co.uk?subject='+encodeURIComponent(`Tell me when ${NAME[p]} opens`)+'&body='+encodeURIComponent(`Hi JJ,\n\nPlease tell me when ${NAME[p]} opens.\n\n${race?`My race: ${short(race)}\nI’d start on: ${short(from)}`:'I haven’t booked a race yet.'}\n\nMy name: `);
+
 function result(a){
   if(a.age==='no')return{t:'age'};
   if(a.well==='ask'||a.lift==='pain')return{t:'gp'};
@@ -445,10 +448,11 @@ function show(box){
       h+=`<ul><li>Your race is on ${fmt(race)}. To fit in all twelve weeks, you’d have needed to start on ${fmt(from)}.</li></ul><p>Please don’t buy it for this race. <a href="${IG}">Message me on Instagram</a> and I’ll tell you what I’d do, or pick a later date.</p><div class="nav"><button class="link" id="date">Change my race date</button><button class="link" id="redo">Change my answers</button></div></div>`;
     }else{
       h+=`<dl class="facts"><div><dt>Price</dt><dd>${SHOP.price}</dd></div><div><dt>${race?'Start on':'You can start'}</dt><dd>${race?short(from):'Any Monday'}</dd></div><div><dt>${race?'Race day':'Week 12'}</dt><dd>${race?short(race):'A practice race'}</dd></div></dl>
-      <label class="agree" for="ok"><input type="checkbox" id="ok"><span>I know this is a fixed plan, and that messages and changes aren’t included.</span></label>
+      ${SHOP.pay[p]?`<label class="agree" for="ok"><input type="checkbox" id="ok"><span>I know this is a fixed plan, and that messages and changes aren’t included.</span></label>
       <label class="agree" for="now"><input type="checkbox" id="now"><span>I want my plan before the 14-day cancellation period ends. I understand I lose my right to cancel once it’s in my app.</span></label><p class="err" id="err" role="alert" hidden></p>
-      <p><a href="#refunds" id="seeref">Read the refund terms</a></p>
-      <div class="buy">${SHOP.pay[p]?`<a class="btn" id="buy" href="${SHOP.pay[p]}?client_reference_id=${p}-12_${race?`start-${iso(from)}_race-${iso(race)}`:'any-monday'}_agreed-early-access">Buy ${NAME[p]}, ${SHOP.price}</a>`:`<button class="btn" id="buy">Buy ${NAME[p]}, ${SHOP.price}</button>`}${r.plan==='build'?`<button class="link" id="swap">${p==='build'?'I’d rather have Start 12':'Go back to Build 12'}</button>`:''}</div>`;
+      <p><a href="#refunds" id="seeref">Read the refund terms</a></p>`:`<p class="note">This isn’t on sale yet. Send me an email and I’ll tell you when it opens.</p>`}
+      <div class="buy">${SHOP.pay[p]?`<a class="btn" id="buy" href="${SHOP.pay[p]}?client_reference_id=${p}-12_${race?`start-${iso(from)}_race-${iso(race)}`:'any-monday'}_agreed-early-access">Buy ${NAME[p]}, ${SHOP.price}</a>`:`<a class="btn" id="tell" href="${tell(p,race,from)}">Tell me when it opens</a>`}${r.plan==='build'?`<button class="link" id="swap">${p==='build'?'I’d rather have Start 12':'Go back to Build 12'}</button>`:''}</div>`;
+      if(!SHOP.pay[p])h+=`<p class="note">Your email app will open with a message ready. Nothing goes to me until you press send. If it doesn’t open, email <a href="mailto:jamie@reputationcoaching.co.uk">jamie@reputationcoaching.co.uk</a>.</p>`;
       if(r.plan==='start')h+=`<p class="note">Thinking about Build 12? You’d need to ${and(r.gap)}.</p>`;
       h+=again;
     }
@@ -464,7 +468,6 @@ function show(box){
     const er=$('#err');
     const no=[...document.querySelectorAll('.agree input')].find(c=>!c.checked);
     if(no){e.preventDefault();er.textContent='Tick both boxes first, so I know you’re happy with them.';er.hidden=false;no.focus();return}
-    if(e.currentTarget.tagName!=='A'){er.textContent='These plans aren’t on sale yet, so nothing has been bought.';er.hidden=false}
   };
 }
 const hot=window.claude?.hot;
