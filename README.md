@@ -4,7 +4,9 @@ The page for the Start 12 and Build 12 plans, at https://plans.reputationcoachin
 
 **This repo is public.** Never put these in it: the full plans, a buyer's name or email, or any Stripe key.
 
-## Opening for sales
+## Turning sales on or off
+
+Sales are on. To stop them, set `open` to `false`. The Stripe links also work on their own, so switch those off in Stripe too.
 Near the top of the script in `index.html`:
 
 | Setting | What it does |
@@ -13,6 +15,5 @@ Near the top of the script in `index.html`:
 | `address` | The business address buyers see |
 | `open` | `true` switches the Buy buttons on |
 | `draft` | `false` hides the grey bar at the top |
-| `pay` | The Stripe payment link for each plan. Keep these empty until sales open |
+| `pay` | The Stripe payment link for each plan. Empty shows "Tell me when it opens" instead |
 
-Then delete the `robots` line at the top so search engines can list the page.

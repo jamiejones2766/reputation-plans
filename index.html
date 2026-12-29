@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>REPutation training plans</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Two 12-week HYROX training plans from REPutation Hybrid Coaching. Answer seven questions to find yours.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="icon.png">
@@ -349,9 +348,9 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 const SHOP={
   price:'£60',
   address:'16 Laurel Crescent, Preston, PR1 9BF',   // shown to buyers. Change it here and it changes everywhere
-  open:false,                    // true switches the Buy buttons on
-  draft:true,                    // false hides the grey bar at the top
-  pay:{start:'',build:''}        // paste the payment link for each plan
+  open:true,                     // true switches the Buy buttons on
+  draft:false,                    // false hides the grey bar at the top
+  pay:{start:'https://buy.stripe.com/3cI4gz1eud5E6FBak0ao800',build:'https://buy.stripe.com/aFa4gz0aqfdMggbak0ao801'}        // paste the payment link for each plan
 };
 if(!SHOP.open||!SHOP.address)SHOP.pay={start:'',build:''};
 const $=s=>document.querySelector(s);
@@ -450,7 +449,7 @@ function show(box){
       h+=`<dl class="facts"><div><dt>Price</dt><dd>${SHOP.price}</dd></div><div><dt>${race?'Start on':'You can start'}</dt><dd>${race?short(from):'Any Monday'}</dd></div><div><dt>${race?'Race day':'Week 12'}</dt><dd>${race?short(race):'A practice race'}</dd></div></dl>
       ${SHOP.pay[p]?`<label class="agree" for="ok"><input type="checkbox" id="ok"><span>I know this is a fixed plan, and that messages and changes aren’t included.</span></label>
       <label class="agree" for="now"><input type="checkbox" id="now"><span>I want my plan before the 14-day cancellation period ends. I understand I lose my right to cancel once it’s in my app.</span></label><p class="err" id="err" role="alert" hidden></p>
-      <p><a href="#refunds" id="seeref">Read the refund terms</a></p>`:`<p class="note">This isn’t on sale yet. Send me an email and I’ll tell you when it opens.</p>`}
+      <p>I’ll have your plan in your app within two days of you buying it.</p><p><a href="#refunds" id="seeref">Read the refund terms</a></p>`:`<p class="note">This isn’t on sale yet. Send me an email and I’ll tell you when it opens.</p>`}
       <div class="buy">${SHOP.pay[p]?`<a class="btn" id="buy" href="${SHOP.pay[p]}?client_reference_id=${p}-12_${race?`start-${iso(from)}_race-${iso(race)}`:'any-monday'}_agreed-early-access">Buy ${NAME[p]}, ${SHOP.price}</a>`:`<a class="btn" id="tell" href="${tell(p,race,from)}">Tell me when it opens</a>`}${r.plan==='build'?`<button class="link" id="swap">${p==='build'?'I’d rather have Start 12':'Go back to Build 12'}</button>`:''}</div>`;
       if(!SHOP.pay[p])h+=`<p class="note">Your email app will open with a message ready. Nothing goes to me until you press send. If it doesn’t open, email <a href="mailto:jamie@reputationcoaching.co.uk">jamie@reputationcoaching.co.uk</a>.</p>`;
       if(r.plan==='start')h+=`<p class="note">Thinking about Build 12? You’d need to ${and(r.gap)}.</p>`;
