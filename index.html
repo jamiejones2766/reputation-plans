@@ -240,7 +240,7 @@ body{max-width:560px;margin-inline:auto;padding-bottom:84px}
 .which p{margin-top:6px}
 .jj{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center}
 .jj img{width:128px;height:160px;object-fit:cover;object-position:50% 25%;border-radius:var(--radius)}
-.jj h2{font-size:1.6rem}.jj p{margin-top:8px}
+.jj .more{grid-column:1/-1;margin-top:2px}.jj h2{font-size:1.6rem}.jj p{margin-top:8px}
 #find,#find .in{display:block;background:var(--color-yellow);min-height:0;padding-block:0}
 #find #tool{padding-block:44px}
 .q legend{font-size:clamp(1.6rem,7vw,2.1rem)}
@@ -251,28 +251,64 @@ body{max-width:560px;margin-inline:auto;padding-bottom:84px}
 #bar.off{transform:translate(-50%,110%);visibility:hidden}
 #bar strong{font:750 1.7rem/1 var(--font-display)}
 #bar .btn{flex:1;min-height:52px}
+
+.three{display:grid;gap:16px;margin-top:22px}
+.three article{display:flex;flex-direction:column;gap:12px;background:var(--color-paper);border-radius:var(--radius);padding:22px}
+.three h3{font-size:1.7rem}.three .nm{margin-top:-8px;color:var(--color-ink-2)}
+.three .pr{font:750 2.3rem/1 var(--font-display)}
+.three ul{display:grid;gap:6px;margin-bottom:8px}.three li{padding:0 0 0 20px;background:none;position:relative}
+.three li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--color-yellow)}
+.three .btn{margin-top:auto}
+#find[hidden]{display:none!important}
+/* Computers and tablets on their side */
+@media(min-width:900px){
+body{max-width:none;padding-bottom:0}
+.in{max-width:1120px;margin-inline:auto;padding-inline:40px}
+header{position:relative;overflow:hidden}
+header .top{position:absolute;inset:0;height:auto;max-width:1240px;margin-inline:auto}
+.top>img:first-child{position:absolute;right:0;top:0;width:50%;height:100%;object-position:50% 12%}
+.top::after{background:linear-gradient(90deg,var(--color-ink) 50%,transparent 72%,transparent 88%,var(--color-ink))}
+.top .logo{top:36px;left:100px;width:210px}
+.sell{position:relative;z-index:1;min-height:660px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:120px 60px}
+.sell h1{font-size:clamp(3rem,4.7vw,4rem);max-width:10.5em;margin-top:0}
+.sell .lead{max-width:30em}.sell>p,.sell>h1{width:52%}
+.sell .btn{width:auto;padding-inline:44px}
+.b{padding-block:76px}.b h2,.ask h2{font-size:2.6rem}
+.jj{grid-template-columns:300px 1fr;column-gap:56px}.jj img{width:300px;height:340px;grid-row:1/3;align-self:center}.jj h2{font-size:2.6rem}.jj p{font-size:1.2rem;max-width:32em}
+.jj>div{align-self:end}.jj .more{grid-column:2;align-self:start;font-size:1.0625rem;margin-top:0}.jj{row-gap:14px}
+.who{grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.who a{padding:26px}.who h3{font-size:1.5rem}
+.who a:hover{outline:3px solid var(--color-ink)}
+.get .in{display:grid;grid-template-columns:1fr 440px;column-gap:70px;align-items:start}
+.get .in>*{grid-column:1}.get .in>.shot{grid-column:2;grid-row:1/6;margin-top:0}
+#find .in{max-width:800px}#find #tool{padding-block:76px}
+.q legend{font-size:2.5rem}
+.res .btn,.res .buy .btn{width:auto;padding-inline:44px}
+.ask{padding-block:76px}.ask .in{max-width:800px}
+#bar{display:none}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}.three article{padding:28px}
+}
 </style>
 </head>
 <body>
 <header class="night"><div class="top"><img src="hero.jpg" width="1206" height="2110" alt="JJ in a deep lunge with a sandbag across the shoulders during a race"><img class="logo" src="logo.png" width="817" height="246" alt="REPutation Hybrid Coaching"></div>
 <div class="in sell"><h1>Get ready for HYROX, wherever you’re starting from</h1><p class="lead">Training plans for everyday athletes, from people who can’t run 5 km yet to people who’ve raced before.</p>
-<p style="margin-top:22px"><a class="btn" href="#find">Show me where to start</a></p></div></header>
+<p style="margin-top:22px"><a class="btn" href="#plans">See the plans</a></p></div></header>
 <main>
-<section class="b"><div class="in jj"><img src="smile.jpg" width="1206" height="1573" alt="JJ smiling on the rower"><div><h2>I’m JJ</h2><p>I’m a HYROX Performance Coach and head judge, and I race it too.</p></div></div>
-<div class="in"><p style="margin-top:20px">I see every station from both sides. As a judge I know what counts as a good rep, and as a racer I know how it feels when you’re tired and still have a run to do. I wrote these plans so you practise it that way before race day.</p></div></section>
-<section class="b which"><div class="in"><h2>Which one sounds like you?</h2><div class="who"><a href="#find"><h3>I can’t run 5 km yet</h3><p>Good place to start. Foundation 6 gets you running and shows you the stations.</p><span class="tag">Six weeks, free</span></a><a href="#find"><h3>It’s my first HYROX</h3><p>You can run 5 km and you train about three times a week. Start 12 brings in each station bit by bit.</p><span class="tag">Start 12, <span class="amt">£60</span></span></a><a href="#find"><h3>I’ve raced, and I want to do better</h3><p>You can run 10 km and you lift regularly. Build 12 has you training to your own paces.</p><span class="tag">Build 12, <span class="amt">£60</span></span></a><a href="#find"><h3>I don’t know if I’m fit enough</h3><p>Lots of people ask this. Answer seven quick questions and I’ll tell you where to start.</p><span class="tag">Find out</span></a></div></div></section>
-<section class="b"><div class="in"><h2>What you get for <span class="amt">£60</span></h2><p>With Start 12 or Build 12. One payment, which works out at <span class="wk">£5</span> a week.</p><ul class="ticks"><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>Every session written out</strong>Running, strength and station work for all twelve weeks, in the REPutation app on your phone.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>A start date that fits your race</strong>Give me your race date and I’ll work out your Monday, so race day lands in week 12.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>Your weights remembered</strong>Last time’s weight is next to each set. Lifts with a play button have a video.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>Swaps if your gym’s short on kit</strong>Every station has an easier option and one you can do without the machine.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>My race day guide</strong>Twenty pages on the stations, the rules and the penalties.</div></li></ul>
+<section class="b about"><div class="in jj"><img src="smile.jpg" width="1206" height="1573" alt="JJ smiling on the rower"><div><h2>I’m JJ</h2><p>I’m a HYROX Performance Coach and head judge, and I race it too.</p></div><p class="more">I see every station from both sides. As a judge I know what counts as a good rep, and as a racer I know how it feels when you’re tired and still have a run to do. I wrote these plans so you practise it that way before race day.</p></div></section>
+<section class="b which" id="plans"><div class="in"><h2>Choose your plan</h2><div class="three"><article><h3>Foundation</h3><p class="nm">Foundation 6</p><p class="pr">Free</p><p><strong>Pick this if:</strong> You can’t run 5 km yet, or you’re just getting going.</p><ul><li>Six weeks, three days a week</li><li>Sessions are 40 to 60 minutes</li><li>A readiness check in week 5, so you know when to move up</li></ul><a class="btn" href="https://reputation.kit.com/52a8f9af01">Get it free</a></article><article><h3>Beginner</h3><p class="nm">Start 12</p><p class="pr"><span class=amt>£60</span></p><p><strong>Pick this if:</strong> You can run 5 km, you’ve been training about three times a week, and it’s your first HYROX.</p><ul><li>Twelve weeks, four days a week</li><li>Most sessions are 45 to 60 minutes</li><li>Brings in each station bit by bit</li></ul><button class="btn" type="button" data-plan="start">Choose Beginner</button></article><article><h3>Intermediate</h3><p class="nm">Build 12</p><p class="pr"><span class=amt>£60</span></p><p><strong>Pick this if:</strong> You can run 10 km, you train four times a week, and you lift regularly.</p><ul><li>Twelve weeks, five days a week</li><li>Most sessions are 45 to 75 minutes</li><li>You train to your own paces</li></ul><button class="btn" type="button" data-plan="build">Choose Intermediate</button></article></div><p class="note">Not sure? Pick the easier one, or <a href="https://www.instagram.com/reputation_coaching/">message me on Instagram</a>. The plans are for over 18s. If you’re injured, have a health condition or squatting and lunging hurts, speak to your GP first.</p></div></section>
+<section id="find" aria-label="Your plan" hidden><div class="in"><div id="tool" tabindex="-1" aria-live="polite"></div></div></section>
+<section class="b get"><div class="in"><h2>What you get for <span class="amt">£60</span></h2><p>With Beginner or Intermediate. One payment, which works out at <span class="wk">£5</span> a week.</p><ul class="ticks"><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>Every session written out</strong>Running, strength and station work for all twelve weeks, in the REPutation app on your phone.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>A start date that fits your race</strong>Give me your race date and I’ll work out your Monday, so race day lands in week 12.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>Your weights remembered</strong>Last time’s weight is next to each set. Lifts with a play button have a video.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>Swaps if your gym’s short on kit</strong>Every station has an easier option and one you can do without the machine.</div></li><li><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#FFC20E"/><path d="M8 15.5l5 5 9.5-11" fill="none" stroke="#121110" stroke-width="3.4"/></svg><div><strong>My race day guide</strong>Twenty pages on the stations, the rules and the penalties.</div></li></ul>
 <div class="shot"><img src="app-today.webp" width="780" height="1600" alt="The app’s plan screen, with today’s session at the top"><img src="app-session.webp" width="780" height="1600" alt="A strength session in the app, with last time’s weight beside each set"></div>
 <p class="note">These screens show a made-up athlete. It’s a fixed plan you follow on your own, so messages and changes aren’t included.</p></div></section>
-<section id="find" aria-label="Find your plan"><div class="in"><div id="tool" tabindex="-1" aria-live="polite"><h2>Where should you start?</h2></div></div></section>
+
 <section class="ask"><div class="in">
   <h2>Before you buy</h2>
   <div>
     <details><summary>What if I miss a session?</summary><p>Skip it and carry on. Both plans have one run a week you can drop when you’re busy, and they tell you what to do if you miss a whole week.</p></details>
     <details><summary>Do I need a race booked?</summary><p>No. If you haven’t booked one, you finish week 12 with a race simulation, using the swaps if you don’t have sleds or ergs.</p></details>
     <details><summary>Do I need a sports watch?</summary><p>No. Every run has an effort score out of 10, so you can go by feel.</p></details>
-    <details><summary>When do I start?</summary><p>On a Monday. If you’ve booked a race, the questions work out which one, so race day lands in week 12.</p></details>
-    <details><summary>What if I’m injured or have a health condition?</summary><p>Check with your GP before you buy. The questions ask about this, and your answers stay on your own device.</p></details>
+    <details><summary>When do I start?</summary><p>On a Monday. Put your race date in and it works out which one, so race day lands in week 12.</p></details>
+    <details><summary>What if I’m injured or have a health condition?</summary><p>Check with your GP before you start any of the plans, including the free one.</p></details>
     <details id="refunds"><summary>Can I get a refund?</summary>
       <p>You have 14 days from the day after you buy to change your mind. You don’t have to give a reason.</p>
       <p>The plan is digital, so when you buy you’re asked to agree to get it before those 14 days are up. If you agree, you lose the right to cancel once your plan is in your app. Until it’s there, you can still cancel and get all your money back.</p>
@@ -292,7 +328,7 @@ body{max-width:560px;margin-inline:auto;padding-bottom:84px}
   <p>These plans are written by REPutation Hybrid Coaching. HYROX didn’t make them and doesn’t endorse them. The name HYROX belongs to its owner.</p>
   <ul><li><a href="https://www.instagram.com/reputation_coaching/">Instagram</a></li><li><a href="https://app.reputationcoaching.co.uk/privacy.html">Privacy notice</a></li><li><a href="mailto:jamie@reputationcoaching.co.uk">jamie@reputationcoaching.co.uk</a></li></ul>
 </div></footer>
-<div id="bar" class="night"><a class="btn" href="#find">Show me where to start</a></div>
+<div id="bar" class="night"><a class="btn" href="#plans">See the plans</a></div>
 <script>
 {
 /* Settings: change these before the page goes live. */
@@ -304,7 +340,6 @@ const SHOP={
   pay:{start:'https://buy.stripe.com/3cI4gz1eud5E6FBak0ao800',build:'https://buy.stripe.com/aFa4gz0aqfdMggbak0ao801'}        // paste the payment link for each plan
 };
 if(!SHOP.open||!SHOP.address)SHOP.pay={start:'',build:''};
-const FREE='https://reputation.kit.com/52a8f9af01';
 const $=s=>document.querySelector(s);
 document.querySelectorAll('.addr').forEach(e=>e.textContent=SHOP.address?', '+SHOP.address:'');
 const NAME={start:'Start 12',build:'Build 12'};
@@ -313,16 +348,11 @@ document.querySelectorAll('.amt').forEach(e=>e.textContent=SHOP.price);
 const n=+SHOP.price.replace(/[^\d.]/g,'')/12;document.querySelectorAll('.wk').forEach(e=>e.textContent='£'+(n%1?n.toFixed(2):n));
 
 /* Questions */
-let Q=[
- {k:'age',q:'Are you 18 or over?',o:[['yes','Yes'],['no','No']]},
- {k:'run',q:'How far can you run without stopping?',o:[['0','Less than 5 km'],['5','At least 5 km'],['10','At least 10 km']]},
- {k:'train',q:'How often have you trained over the last two months?',o:[['2','Less than three times a week'],['3','About three times a week'],['4','Four times a week or more']]},
- {k:'days',q:'How many days a week can you train?',h:'Think about the next twelve weeks, with work and family in mind.',o:[['2','Two or fewer'],['3','Three'],['4','Four'],['5','Five or more']]},
- {k:'lift',q:'How are you with weights?',o:[['pain','Squatting, lunging or bending to lift hurts'],['light','I’m fine with light dumbbells'],['reg','I lift regularly and I’ve tried most race stations']]},
- {k:'well',q:'Are you injured, or do you have a health condition?',h:'Your answers stay on this device. They aren’t sent to me or saved.',o:[['no','No'],['ok','Yes, and my GP says I can train'],['ask','Yes, or I’m not sure']]},
+const Q=[
  {k:'race',q:'When’s your race?',date:1}];
-const ALL=Q;let S={i:0,a:{},pick:null};
-document.querySelectorAll('.who a').forEach((c,n)=>c.onclick=()=>{Q=n?ALL:ALL.filter(x=>['age','lift','well'].includes(x.k));S={i:0,a:n?{}:{run:'0',train:'3',days:'3',race:'none'},pick:null};draw()});
+const LEVEL={start:'Beginner',build:'Intermediate'};
+let S={i:0,a:{},plan:'start'};
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{S={i:0,a:S.a,plan:b.dataset.plan};$('#find').hidden=false;draw(1);$('#find').scrollIntoView()});
 const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const short=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -334,31 +364,14 @@ const parse=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(
 /* While buying is off, the button writes an email to JJ instead */
 const tell=(p,race,from)=>'mailto:jamie@reputationcoaching.co.uk?subject='+encodeURIComponent(`Tell me when ${NAME[p]} opens`)+'&body='+encodeURIComponent(`Hi JJ,\n\nPlease tell me when ${NAME[p]} opens.\n\n${race?`My race: ${short(race)}\nI’d start on: ${short(from)}`:'I haven’t booked a race yet.'}\n\nMy name: `);
 
-function result(a){
-  if(a.age==='no')return{t:'age'};
-  if(a.well==='ask'||a.lift==='pain')return{t:'gp'};
-  const no=[];
-  if(a.run==='0')no.push('You’ll build up towards 5 km, with walk breaks that get shorter.');
-  if(a.train==='2')no.push('You’ll get into the habit of training three times a week.');
-  if(a.days==='2')no.push('If you’ve only got two days, do two. You’ll need three or more by the time you start Start 12.');
-  if(no.length)return{t:'wait',no};
-  const gap=[];
-  if(a.run!=='10')gap.push('run 10 km without stopping');
-  if(a.train!=='4')gap.push('be training four times a week');
-  if(+a.days<4)gap.push('have at least four days a week free');
-  if(a.lift!=='reg')gap.push('lift regularly','have tried most race stations');
-  return{t:'plan',plan:gap.length?'start':'build',gap};
-}
-const and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
-
-function head(n){return `<div class="marks" aria-hidden="true">${Q.map((_,j)=>`<i class="${j<=n?'on':''}"></i>`).join('')}</div><p class="count">Question ${n+1} of ${Q.length}</p>`}
+function head(){return `<p class="count">${LEVEL[S.plan]}: ${NAME[S.plan]}, ${SHOP.price}</p>`}
 function draw(focus){
   const box=$('#tool');
   if(S.i<Q.length){
     const x=Q[S.i],v=S.a[x.k];
     let h=head(S.i)+`<fieldset class="q"><legend>${x.q}</legend>${x.h?`<p class="hint">${x.h}</p>`:''}<div class="opts">`;
     if(x.date){
-      h+=`<div class="date"><label for="race">Race date<input id="race" type="date" min="${iso(today())}"></label><button class="btn" id="go">See my plan</button></div><p class="err" id="err" role="alert" hidden></p><button class="opt" id="none">I haven’t booked one</button>`;
+      h+=`<div class="date"><label for="race">Race date<input id="race" type="date" min="${iso(today())}"></label><button class="btn" id="go">Show my start date</button></div><p class="err" id="err" role="alert" hidden></p><button class="opt" id="none">I haven’t booked one</button>`;
     }else h+=x.o.map(([val,t])=>`<button class="opt" data-v="${val}" aria-pressed="${v===val}">${t}</button>`).join('');
     h+=`</div></fieldset>${S.i?'<div class="nav"><button class="link" id="back">Go back</button></div>':''}`;
     box.innerHTML=h;
@@ -373,42 +386,29 @@ function draw(focus){
   }else show(box);
   if(focus){box.focus({preventScroll:true});const r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('#find').scrollIntoView()}
 }
-const again='<div class="nav"><button class="link" id="redo">Change my answers</button></div>';
+const again='<div class="nav"><button class="link" id="redo">Change my race date</button></div>';
 function show(box){
-  const r=result(S.a);let h='<div class="res">';
-  if(r.t==='age')h+=`<h2>These plans are for adults</h2><p class="lead">You need to be 18 or over to buy one.</p>`;
-  else if(r.t==='gp')h+=`<h2>Speak to your GP first</h2><p class="lead">You’ve told me something hurts, or that you have an injury or health condition you haven’t had checked. Get advice from your GP or a physio before you start a plan.</p><p class="note">Once they’ve said you can train, come back and answer the questions again.</p>`;
-  else if(r.t==='wait'){
-    const race=parse(S.a.race),need=add(today(),126),soon=race&&race<need;
-    h+=`<h2>Start with Foundation 6</h2><p class="lead">It’s free. Six weeks, three days a week, to get you running and used to the stations. In week 5 you’ll check if you’re ready for Start 12.</p><ul>${r.no.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-    if(soon)h+=`<p class="note">Your race is on ${fmt(race)}. Foundation 6 and Start 12 take eighteen weeks together, so you won’t fit both in. Start Foundation 6 now and <a href="${IG}">message me on Instagram</a>, and I’ll tell you what I’d do about the race.</p>`;
-    h+=`<dl class="facts"><div><dt>Price</dt><dd>Free</dd></div><div><dt>Start on</dt><dd>Any Monday</dd></div><div><dt>Week 5</dt><dd>Readiness check</dd></div></dl><div class="buy">${FREE?`<a class="btn" id="free" href="${FREE}">Send me the free plan</a>`:`<button class="btn" id="free" type="button">Send me the free plan</button>`}</div>`;
-  }
-  else{
-    const p=S.pick||r.plan,race=parse(S.a.race),now=today();
+  let h='<div class="res">';
+  {
+    const p=S.plan,race=parse(S.a.race),now=today();
     let from,late=false;
     if(race){from=add(monday(race),-77);late=from<now}
-    h+=`<h2>${NAME[p]} ${late?'would suit you, but there isn’t time':p===r.plan?'is your plan':'would suit you too'}</h2><p class="lead">${p==='build'?'You’ve got the running, the training and the lifting to start here. It’s five days a week.':r.plan==='build'?'It’s the easier of the two, with four days a week and shorter runs.':'It’s four days a week, and it brings each station in bit by bit.'}</p>`;
-    if(p==='start'&&S.a.days==='3')h+=`<p class="note">You said three days a week. You can drop the Wednesday run when you’re busy, and keep the other three.</p>`;
-    if(p==='build'&&S.a.days==='4')h+=`<p class="note">You said four days a week. You can drop the Thursday run when you’re busy, and keep the other four.</p>`;
+    h+=`<p class="count">${LEVEL[p]}: ${NAME[p]}</p><h2>${late?'There isn’t time before your race':race?'Here’s when you start':'You can start any Monday'}</h2>`;
     if(late){
-      h+=`<ul><li>Your race is on ${fmt(race)}. To fit in all twelve weeks, you’d have needed to start on ${fmt(from)}.</li></ul><p>Please don’t buy it for this race. <a href="${IG}">Message me on Instagram</a> and I’ll tell you what I’d do, or pick a later date.</p><div class="nav"><button class="link" id="date">Change my race date</button><button class="link" id="redo">Change my answers</button></div></div>`;
+      h+=`<ul><li>Your race is on ${fmt(race)}. To fit in all twelve weeks, you’d have needed to start on ${fmt(from)}.</li></ul><p>Please don’t buy it for this race. <a href="${IG}">Message me on Instagram</a> and I’ll tell you what I’d do, or pick a later date.</p><div class="nav"><button class="link" id="redo">Change my race date</button></div></div>`;
     }else{
       h+=`<dl class="facts"><div><dt>Price</dt><dd>${SHOP.price}</dd></div><div><dt>${race?'Start on':'You can start'}</dt><dd>${race?short(from):'Any Monday'}</dd></div><div><dt>${race?'Race day':'Week 12'}</dt><dd>${race?short(race):'A practice race'}</dd></div></dl>
       ${SHOP.pay[p]?`<label class="agree" for="ok"><input type="checkbox" id="ok"><span>I know this is a fixed plan, and that messages and changes aren’t included.</span></label>
       <label class="agree" for="now"><input type="checkbox" id="now"><span>I want my plan before the 14-day cancellation period ends. I understand I lose my right to cancel once it’s in my app.</span></label><p class="err" id="err" role="alert" hidden></p>
       <p>I’ll have your plan in your app within two days of you buying it.</p><p><a href="#refunds" id="seeref">Read the refund terms</a></p>`:`<p class="note">This isn’t on sale yet. Send me an email and I’ll tell you when it opens.</p>`}
-      <div class="buy">${SHOP.pay[p]?`<a class="btn" id="buy" href="${SHOP.pay[p]}?client_reference_id=${p}-12_${race?`start-${iso(from)}_race-${iso(race)}`:'any-monday'}_agreed-early-access">Buy ${NAME[p]}, ${SHOP.price}</a>`:`<a class="btn" id="tell" href="${tell(p,race,from)}">Tell me when it opens</a>`}${r.plan==='build'?`<button class="link" id="swap">${p==='build'?'I’d rather have Start 12':'Go back to Build 12'}</button>`:''}</div>`;
+      <div class="buy">${SHOP.pay[p]?`<a class="btn" id="buy" href="${SHOP.pay[p]}?client_reference_id=${p}-12_${race?`start-${iso(from)}_race-${iso(race)}`:'any-monday'}_agreed-early-access">Buy ${NAME[p]}, ${SHOP.price}</a>`:`<a class="btn" id="tell" href="${tell(p,race,from)}">Tell me when it opens</a>`}</div>`;
       if(!SHOP.pay[p])h+=`<p class="note">Your email app will open with a message ready. Nothing goes to me until you press send. If it doesn’t open, email <a href="mailto:jamie@reputationcoaching.co.uk">jamie@reputationcoaching.co.uk</a>.</p>`;
-      if(r.plan==='start')h+=`<p class="note">Thinking about Build 12? You’d need to ${and(r.gap)}.</p>`;
       h+=again;
     }
   }
-  if(r.t!=='plan')h+=again;
   box.innerHTML=h+'</div>';
-  $('#redo').onclick=()=>{Q=ALL;S={i:0,a:S.a,pick:null};draw(1)};
+  $('#redo').onclick=()=>{S.i=0;draw(1)};
   if($('#date'))$('#date').onclick=()=>{S.i=Q.length-1;draw(1)};
-  if($('#swap'))$('#swap').onclick=()=>{S.pick=(S.pick||r.plan)==='build'?'start':'build';draw(1)};
   if($('#seeref'))$('#seeref').onclick=()=>$('#refunds').open=true;
   document.querySelectorAll('.agree input').forEach(c=>c.onchange=()=>$('#err').hidden=true);
   if($('#buy'))$('#buy').onclick=e=>{
@@ -417,7 +417,7 @@ function show(box){
     if(no){e.preventDefault();er.textContent='Tick both boxes first, so I know you’re happy with them.';er.hidden=false;no.focus();return}
   };
 }
-const bar=$('#bar'),place=()=>bar.classList.toggle('off',$('.sell .btn').getBoundingClientRect().bottom>0||$('#find').getBoundingClientRect().top<innerHeight);addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();
+const bar=$('#bar'),seen=e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight},place=()=>bar.classList.toggle('off',$('.sell .btn').getBoundingClientRect().bottom>0||seen($('#plans'))||seen($('#find')));addEventListener('scroll',place,{passive:true});addEventListener('resize',place);place();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
 const boot=d=>{if(d&&d.a)S=d;draw()};
